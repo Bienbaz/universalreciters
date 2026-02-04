@@ -114,10 +114,10 @@ const Register = () => {
         });
       } else {
         toast({
-          title: "Registration successful!",
-          description: "Welcome to Universal Reciters. You can now access your dashboard.",
+          title: "Account created! Proceeding to payment...",
+          description: "Complete the ₦1,000 payment to activate your account.",
         });
-        navigate("/dashboard");
+        navigate("/payment");
       }
     } catch (error) {
       toast({

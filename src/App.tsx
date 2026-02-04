@@ -18,11 +18,13 @@ import Chat from "./pages/Chat";
 import Learn from "./pages/dashboard/Learn";
 import Recite from "./pages/dashboard/Recite";
 import Rankings from "./pages/dashboard/Rankings";
+import UserContent from "./pages/UserContent";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminVideos from "./pages/admin/AdminVideos";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminPins from "./pages/admin/AdminPins";
 import AdminPayments from "./pages/admin/AdminPayments";
+import AdminRates from "./pages/admin/AdminRates";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -86,6 +88,11 @@ const App = () => (
                 <Chat />
               </ProtectedRoute>
             } />
+            <Route path="/my-content" element={
+              <ProtectedRoute>
+                <UserContent />
+              </ProtectedRoute>
+            } />
             
             {/* Admin routes */}
             <Route path="/admin" element={
@@ -111,6 +118,11 @@ const App = () => (
             <Route path="/admin/payments" element={
               <ProtectedRoute requireAdmin>
                 <AdminPayments />
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/rates" element={
+              <ProtectedRoute requireAdmin>
+                <AdminRates />
               </ProtectedRoute>
             } />
             

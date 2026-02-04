@@ -1,9 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Mic, MicOff, Play, Pause, RotateCcw, CheckCircle, XCircle, Volume2 } from "lucide-react";
+import { Mic, MicOff, Play, Pause, RotateCcw, CheckCircle, XCircle, Volume2, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { quranSurahs, quranVerses, analyzeRecitation } from "@/data/quranData";
 
 interface RecitationWord {
   text: string;
@@ -37,6 +39,12 @@ const RecitationChecker = ({ arabicText, onComplete, onRecordingComplete }: Reci
   const [score, setScore] = useState(100);
   const [mistakes, setMistakes] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
+  const [selectedSurah, setSelectedSurah] = useState("1");
+  const [verseAnalytics, setVerseAnalytics] = useState({
+    accuracy: 0,
+    tajweedScore: 0,
+    pacing: 0,
+  });
   const { toast } = useToast();
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -146,6 +154,25 @@ const RecitationChecker = ({ arabicText, onComplete, onRecordingComplete }: Reci
             </span>
           )}
         </CardTitle>
+        
+        {/* Surah Selector */}
+        <div className="flex gap-2 mt-4">
+          <div className="flex-1">
+            <Select value={selectedSurah} onValueChange={setSelectedSurah}>
+              <SelectTrigger className="h-9">
+                <BookOpen className="w-4 h-4 mr-2" />
+                <SelectValue placeholder="Select Surah" />
+              </SelectTrigger>
+              <SelectContent>
+                {quranSurahs.map((surah) => (
+                  <SelectItem key={surah.number} value={surah.number.toString()}>
+                    {surah.number}. {surah.name} ({surah.englishName})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col">
         {/* Arabic Text Display */}
@@ -175,14 +202,22 @@ const RecitationChecker = ({ arabicText, onComplete, onRecordingComplete }: Reci
         </div>
 
         {/* Score Display */}
-        <div className="grid grid-cols-2 gap-4 mb-4">
+        <div className="grid grid-cols-4 gap-2 mb-4">
           <div className="bg-success/10 rounded-lg p-3 text-center">
-            <div className="text-2xl font-bold text-success">{score}</div>
-            <div className="text-xs text-muted-foreground">Score</div>
+            <div className="text-xl font-bold text-success">{score}</div>
+            <div className="text-xs text-muted-foreground">Overall Score</div>
           </div>
           <div className="bg-destructive/10 rounded-lg p-3 text-center">
-            <div className="text-2xl font-bold text-destructive">{mistakes}</div>
+            <div className="text-xl font-bold text-destructive">{mistakes}</div>
             <div className="text-xs text-muted-foreground">Mistakes</div>
+          </div>
+          <div className="bg-accent/10 rounded-lg p-3 text-center">
+            <div className="text-xl font-bold text-accent">{verseAnalytics.accuracy}%</div>
+            <div className="text-xs text-muted-foreground">Accuracy</div>
+          </div>
+          <div className="bg-primary/10 rounded-lg p-3 text-center">
+            <div className="text-xl font-bold text-primary">{verseAnalytics.tajweedScore}</div>
+            <div className="text-xs text-muted-foreground">Tajweed</div>
           </div>
         </div>
 

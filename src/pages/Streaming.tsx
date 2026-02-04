@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -119,6 +120,7 @@ const mockVideos: StreamingVideo[] = [
 ];
 
 const Streaming = () => {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState("all");
 
@@ -146,7 +148,7 @@ const Streaming = () => {
                 Watch and share Qur'an recitations from the community
               </p>
             </div>
-            <Button className="gap-2">
+            <Button className="gap-2" onClick={() => navigate("/my-content")}>
               <Upload className="w-4 h-4" />
               Upload Video
             </Button>

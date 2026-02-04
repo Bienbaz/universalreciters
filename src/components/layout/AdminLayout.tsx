@@ -13,6 +13,7 @@ import {
   Menu,
   Home,
   ChevronLeft,
+  Sliders,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -27,6 +28,7 @@ const navItems = [
   { href: "/admin/users", icon: Users, label: "Users" },
   { href: "/admin/pins", icon: Key, label: "Redemption PINs" },
   { href: "/admin/payments", icon: CreditCard, label: "Payments" },
+  { href: "/admin/rates", icon: Sliders, label: "Rates & Settings" },
 ];
 
 const AdminLayout = ({ children }: AdminLayoutProps) => {

@@ -16,6 +16,7 @@ import {
   X,
   Home,
   Video,
+  Upload,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,7 @@ const navItems = [
   { href: "/dashboard/wallet", icon: Wallet, label: "Wallet" },
   { href: "/dashboard/chat", icon: MessageSquare, label: "Chat" },
   { href: "/streaming", icon: Video, label: "Streaming" },
+  { href: "/my-content", icon: Upload, label: "My Content" },
 ];
 
 const DashboardLayout = ({ children }: DashboardLayoutProps) => {
